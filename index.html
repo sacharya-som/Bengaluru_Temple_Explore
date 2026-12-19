@@ -1,9 +1,84 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11112b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Temple Explorer"><link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><meta name="description" content="Your personal Bengaluru temple visit tracker."><title>Sacred Bengaluru · Temple Explorer</title><style>
-:root{color-scheme:dark;--bg:#11112b;--panel:#1b1a39;--panel2:#252344;--gold:#d8bb78;--cream:#f5e9ca;--muted:#c5bfd8;--line:#49445f;--green:#9bd1ad}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29234b 0,#11112b 58%);color:var(--cream);font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:18px 14px 40px}.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}.temple-art{width:min(100%,680px);height:220px;border-radius:22px;background:linear-gradient(180deg,#19163288,#17132c),url('https://images.unsplash.com/photo-1606293926075-69a00db57b4a?auto=format&fit=crop&w=1400&q=85') center 45%/cover;border:1px solid #82704a;box-shadow:0 18px 55px #0008}.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;margin-top:28px}.hero h1{font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:12px 0 4px;color:var(--cream)}.hero h2{font-family:Georgia,serif;color:var(--gold);font-weight:500;margin:0 0 12px;font-size:1.7rem}.sub{color:var(--muted);max-width:520px;line-height:1.6}.stats{display:flex;gap:12px;margin:22px 0}.stat{background:var(--panel2);border:1px solid #50466b;border-radius:14px;padding:12px 26px;min-width:112px}.stat strong{display:block;color:var(--gold);font-size:1.7rem}.primary{border:0;border-radius:12px;padding:15px 25px;background:linear-gradient(135deg,#f0d99e,#b58d48);color:#211a2d;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 24px #0005}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top h1{font: bold 1.8rem Georgia,serif;margin:4px 0}.muted{color:var(--muted)}.panel{background:#171631eF;border:1px solid #51476a;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 30px #0003}.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stats-row .stat{padding:10px;text-align:center}.stats-row .stat strong{font-size:1.35rem}.progress{height:9px;background:#403b58;border-radius:20px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:linear-gradient(90deg,#a8864c,#f0d99e);width:0;transition:width .2s}.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}input,select{width:100%;background:#252344;color:var(--cream);border:1px solid #5a5273;border-radius:10px;padding:12px;min-height:44px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button,.secondary{border:1px solid #625879;background:#252344;color:var(--cream);border-radius:10px;padding:9px 13px}.filters button.active{background:#d8bb78;color:#211a2d;border-color:#d8bb78;font-weight:700}.table-wrap{overflow-x:auto;border:1px solid #4b4562;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:700px;background:#171631}th{background:#282443;color:#e8d39f;text-align:left;font-size:.78rem;letter-spacing:.04em;position:sticky;top:0}td,th{padding:10px 9px;border-bottom:1px solid #39344f;vertical-align:middle}td{font-size:.88rem}tr.route td{background:#302849;color:var(--gold);font-weight:800;letter-spacing:.06em;padding:12px}tr.visited .name{text-decoration:line-through;color:var(--green)}.name{font-weight:650}.area{font-size:.77rem;color:var(--muted);margin-top:3px}.tag{font-size:.7rem;border:1px solid #6e654e;color:#e5d39f;border-radius:20px;padding:3px 7px;white-space:nowrap}.tag.no{border-color:#635d75;color:#c8c3d7}.check{width:19px;height:19px;accent-color:#d8bb78}.map{display:inline-block;text-decoration:none;color:#1f1930;background:#d8bb78;border-radius:8px;padding:7px 10px;font-size:.78rem;font-weight:800}.small{font-size:.75rem;color:var(--muted);line-height:1.5}.hidden{display:none!important}@media(min-width:700px){.controls{grid-template-columns:2fr 1fr}.hero{min-height:90vh}.temple-art{height:300px}}
-</style></head><body>
-<section id="welcome" class="hero"><div class="temple-art" role="img" aria-label="South Indian temple at dusk"></div><div class="eyebrow">A SPIRITUAL JOURNEY THROUGH KARNATAKA</div><h1>SACRED BENGALURU</h1><h2>Temple Explorer</h2><p class="sub">Discover. Visit. Experience. Keep your spiritual journey alive.</p><div class="stats"><div class="stat"><strong>126</strong>Places</div><div class="stat"><strong>14</strong>Routes</div></div><button class="primary" id="enter">ENTER TEMPLE EXPLORER</button><p class="small">Starting point: Shi Shakti Residency, Mahadevapura</p></section>
-<main id="app" class="wrap hidden"><div class="top"><div><div class="eyebrow">YOUR SPIRITUAL JOURNEY</div><h1>Temple Explorer</h1><div class="muted small">Bengaluru region · selected destinations up to approx. 150 km, plus Lepakshi</div></div><button class="secondary" id="home">Welcome screen</button></div><section class="panel"><div class="stats-row"><div class="stat"><strong id="total">126</strong>Total</div><div class="stat"><strong id="done">0</strong>Visited</div><div class="stat"><strong id="pending">126</strong>Pending</div></div><div style="display:flex;justify-content:space-between;margin-top:14px"><span class="small">Journey progress</span><strong id="pct" style="color:var(--gold)">0%</strong></div><div class="progress"><div id="bar"></div></div><div class="controls"><input id="search" placeholder="Search temple, area or route…"><select id="metro"><option value="all">All metro categories</option><option value="metro">Metro listed</option><option value="non">Non-metro / no station listed</option></select></div><div class="filters" style="margin-top:10px"><button class="active" data-filter="all">All</button><button data-filter="pending">Pending</button><button data-filter="visited">Visited</button><button id="reset" style="margin-left:auto">Reset checklist</button></div></section><div class="panel"><div style="color:var(--gold);font-weight:800;margin-bottom:10px">TEMPLE CHECKLIST</div><div class="table-wrap"><table><thead><tr><th>Done</th><th>Temple / Place · Location</th><th>Nearest metro</th><th>Type</th><th>Directions</th></tr></thead><tbody id="rows"></tbody></table></div><p class="small">Metro details are indicative. “—” means no station is listed within approximately 4–5 km. Verify the route and temple timings before travelling. Your visited checklist is saved in this browser on this device.</p></div></main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11112b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Temple Explorer">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Sacred Bengaluru · Temple Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#11112b;--panel:#1b1a39;--panel2:#252344;--gold:#d8bb78;--cream:#f5e9ca;--muted:#c5bfd8;--line:#49445f;--green:#9bd1ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#29234b 0,#11112b 58%);color:var(--cream);font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:18px 14px 40px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+.temple-art{width:min(100%,680px);height:220px;border-radius:22px;background:linear-gradient(180deg,#19163255,#17132c66),url('https://images.unsplash.com/photo-1606293926075-69a00db57b4a?auto=format&fit=crop&w=1400&q=85') center 45%/cover;border:1px solid #82704a;box-shadow:0 18px 55px #0008}
+.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:.72rem;font-weight:700;margin-top:28px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:12px 0 4px;color:var(--cream)}
+.hero h2{font-family:Georgia,serif;color:var(--gold);font-weight:500;margin:0 0 12px;font-size:1.7rem}
+.sub{color:var(--muted);max-width:520px;line-height:1.6}
+.stats{display:flex;gap:12px;margin:22px 0}
+.stat{background:var(--panel2);border:1px solid #50466b;border-radius:14px;padding:12px 26px;min-width:112px}
+.stat strong{display:block;color:var(--gold);font-size:1.7rem}
+.primary{border:0;border-radius:12px;padding:15px 25px;background:linear-gradient(135deg,#f0d99e,#b58d48);color:#211a2d;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 24px #0005}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font:bold 1.8rem Georgia,serif;margin:4px 0}.muted{color:var(--muted)}
+.panel{background:#171631ef;border:1px solid #51476a;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 30px #0003}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stats-row .stat{padding:10px;text-align:center}.stats-row .stat strong{font-size:1.35rem}
+.progress{height:9px;background:#403b58;border-radius:20px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:linear-gradient(90deg,#a8864c,#f0d99e);width:0;transition:width .2s}
+.controls{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+input,select{width:100%;background:#252344;color:var(--cream);border:1px solid #5a5273;border-radius:10px;padding:12px;min-height:44px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.secondary,.music-toggle{border:1px solid #625879;background:#252344;color:var(--cream);border-radius:10px;padding:9px 13px}
+.filters button.active{background:#d8bb78;color:#211a2d;border-color:#d8bb78;font-weight:700}
+.table-wrap{overflow-x:auto;border:1px solid #4b4562;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:700px;background:#171631}
+th{background:#282443;color:#e8d39f;text-align:left;font-size:.78rem;letter-spacing:.04em;position:sticky;top:0}
+td,th{padding:10px 9px;border-bottom:1px solid #39344f;vertical-align:middle}td{font-size:.88rem}
+tr.route td{background:#302849;color:var(--gold);font-weight:800;letter-spacing:.06em;padding:12px}
+tr.visited .name{text-decoration:line-through;color:var(--green)}
+.name{font-weight:650}.area{font-size:.77rem;color:var(--muted);margin-top:3px}
+.tag{font-size:.7rem;border:1px solid #6e654e;color:#e5d39f;border-radius:20px;padding:3px 7px;white-space:nowrap}
+.tag.no{border-color:#635d75;color:#c8c3d7}.check{width:19px;height:19px;accent-color:#d8bb78}
+.map{display:inline-block;text-decoration:none;color:#1f1930;background:#d8bb78;border-radius:8px;padding:7px 10px;font-size:.78rem;font-weight:800}
+.small{font-size:.75rem;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.music-toggle{position:fixed;right:14px;bottom:14px;z-index:20;background:#252344ed;border-color:#b99a5e;color:#f5e9ca;box-shadow:0 5px 18px #0008}
+.music-toggle[aria-pressed="true"]{background:#d8bb78;color:#211a2d}
+@media(min-width:700px){.controls{grid-template-columns:2fr 1fr}.hero{min-height:90vh}.temple-art{height:300px}}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop preload="none">
+  <source src="temple-flute.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Music Off</button>
+
+<section id="welcome" class="hero">
+  <div class="temple-art" role="img" aria-label="South Indian temple at dusk"></div>
+  <div class="eyebrow">A SPIRITUAL JOURNEY THROUGH KARNATAKA</div>
+  <h1>SACRED BENGALURU</h1><h2>Temple Explorer</h2>
+  <p class="sub">Discover. Visit. Experience. Keep your spiritual journey alive.</p>
+  <div class="stats"><div class="stat"><strong>126</strong>Places</div><div class="stat"><strong>14</strong>Routes</div></div>
+  <button class="primary" id="enter">ENTER TEMPLE EXPLORER</button>
+  <p class="small">Starting point: Shi Shakti Residency, Mahadevapura</p>
+</section>
+
+<main id="app" class="wrap hidden">
+  <div class="top"><div><div class="eyebrow">YOUR SPIRITUAL JOURNEY</div><h1>Temple Explorer</h1><div class="muted small">Bengaluru region · selected destinations up to approx. 150 km, plus Lepakshi</div></div><button class="secondary" id="home">Welcome screen</button></div>
+  <section class="panel">
+    <div class="stats-row"><div class="stat"><strong id="total">126</strong>Total</div><div class="stat"><strong id="done">0</strong>Visited</div><div class="stat"><strong id="pending">126</strong>Pending</div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:14px"><span class="small">Journey progress</span><strong id="pct" style="color:var(--gold)">0%</strong></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="controls"><input id="search" placeholder="Search temple, area or route…"><select id="metro"><option value="all">All metro categories</option><option value="metro">Metro listed</option><option value="non">Non-metro / no station listed</option></select></div>
+    <div class="filters" style="margin-top:10px"><button class="active" data-filter="all">All</button><button data-filter="pending">Pending</button><button data-filter="visited">Visited</button><button id="reset" style="margin-left:auto">Reset checklist</button></div>
+  </section>
+  <div class="panel"><div style="color:var(--gold);font-weight:800;margin-bottom:10px">TEMPLE CHECKLIST</div><div class="table-wrap"><table><thead><tr><th>Done</th><th>Temple / Place · Location</th><th>Nearest metro</th><th>Type</th><th>Directions</th></tr></thead><tbody id="rows"></tbody></table></div><p class="small">Metro details are indicative. “—” means no station is listed within approximately 4–5 km. Verify the route and temple timings before travelling. Your visited checklist is saved in this browser on this device.</p></div>
+</main>
+
 <script>
 const routes = [
 ['01 · BASAVANAGUDI',[
@@ -35,10 +110,89 @@ const routes = [
 ['14 · SPIRITUAL CENTRES (NOT TEMPLES)',[
 ['Pyramid Valley International','Kanakapura Road','—'],['Art of Living International Centre','Kanakapura Road','—']]]
 ];
-const KEY='sacredBengaluruVisitedV2';let visited=new Set();try{const saved=localStorage.getItem(KEY);if(saved!==null)visited=new Set(JSON.parse(saved))}catch(e){}
-let status='all';const all=routes.flatMap(r=>r[1]);document.getElementById('total').textContent=all.length;
+
+const KEY='sacredBengaluruVisitedV2';
+let visited=new Set();
+try{const saved=localStorage.getItem(KEY);if(saved!==null)visited=new Set(JSON.parse(saved))}catch(e){}
+let status='all';
+const all=routes.flatMap(r=>r[1]);
+document.getElementById('total').textContent=all.length;
+
 function save(){localStorage.setItem(KEY,JSON.stringify([...visited]));render()}
-function render(){const q=document.getElementById('search').value.trim().toLowerCase(),m=document.getElementById('metro').value;let html='';let count=0;routes.forEach(([route,items])=>{const matches=items.filter(x=>{const v=visited.has(x[0]);return (!q||(x.join(' ')+' '+route).toLowerCase().includes(q))&&(status==='all'||(status==='visited'?v:!v))&&(m==='all'||(m==='metro'?x[2]!=='—':x[2]==='—'))});if(!matches.length)return;html+=`<tr class="route"><td colspan="5">${route}</td></tr>`;matches.forEach(x=>{count++;const v=visited.has(x[0]),dest=encodeURIComponent(x[0]+', '+x[1]+', India'),url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Shi Shakti Residency, Mahadevapura, Bengaluru')+'&destination='+dest+'&travelmode=driving';html+=`<tr class="${v?'visited':''}"><td><input class="check" type="checkbox" aria-label="Mark ${x[0]} visited" data-name="${encodeURIComponent(x[0])}" ${v?'checked':''}></td><td><div class="name">${escapeHtml(x[0])}</div><div class="area">${escapeHtml(x[1])}</div></td><td>${escapeHtml(x[2])}</td><td><span class="tag ${x[2]==='—'?'no':''}">${x[2]==='—'?'Non-metro':'Metro'}</span></td><td><a class="map" href="${url}" target="_blank" rel="noopener">Go ↗</a></td></tr>`})});document.getElementById('rows').innerHTML=html||'<tr><td colspan="5">No matching places.</td></tr>';document.querySelectorAll('.check').forEach(el=>el.addEventListener('change',e=>{const n=decodeURIComponent(e.target.dataset.name);e.target.checked?visited.add(n):visited.delete(n);save()}));const done=visited.size,pct=Math.round(done/all.length*100);document.getElementById('done').textContent=done;document.getElementById('pending').textContent=all.length-done;document.getElementById('pct').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';}
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const m=document.getElementById('metro').value;
+  let html='';
+  routes.forEach(([route,items])=>{
+    const matches=items.filter(x=>{
+      const v=visited.has(x[0]);
+      return (!q||(x.join(' ')+' '+route).toLowerCase().includes(q)) &&
+        (status==='all'||(status==='visited'?v:!v)) &&
+        (m==='all'||(m==='metro'?x[2]!=='—':x[2]==='—'));
+    });
+    if(!matches.length)return;
+    html+=`<tr class="route"><td colspan="5">${route}</td></tr>`;
+    matches.forEach(x=>{
+      const v=visited.has(x[0]);
+      const dest=encodeURIComponent(x[0]+', '+x[1]+', India');
+      const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Shi Shakti Residency, Mahadevapura, Bengaluru')+'&destination='+dest+'&travelmode=driving';
+      html+=`<tr class="${v?'visited':''}"><td><input class="check" type="checkbox" aria-label="Mark ${escapeHtml(x[0])} visited" data-name="${encodeURIComponent(x[0])}" ${v?'checked':''}></td><td><div class="name">${escapeHtml(x[0])}</div><div class="area">${escapeHtml(x[1])}</div></td><td>${escapeHtml(x[2])}</td><td><span class="tag ${x[2]==='—'?'no':''}">${x[2]==='—'?'Non-metro':'Metro'}</span></td><td><a class="map" href="${url}" target="_blank" rel="noopener">Go ↗</a></td></tr>`;
+    });
+  });
+  document.getElementById('rows').innerHTML=html||'<tr><td colspan="5">No matching places.</td></tr>';
+  document.querySelectorAll('.check').forEach(el=>el.addEventListener('change',e=>{
+    const n=decodeURIComponent(e.target.dataset.name);
+    e.target.checked?visited.add(n):visited.delete(n);save();
+  }));
+  const done=visited.size,pct=Math.round(done/all.length*100);
+  document.getElementById('done').textContent=done;
+  document.getElementById('pending').textContent=all.length-done;
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('enter').onclick=()=>{document.getElementById('welcome').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render();window.scrollTo(0,0)};document.getElementById('home').onclick=()=>{document.getElementById('app').classList.add('hidden');document.getElementById('welcome').classList.remove('hidden');window.scrollTo(0,0)};document.getElementById('search').addEventListener('input',render);document.getElementById('metro').addEventListener('change',render);document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{status=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.getElementById('reset').onclick=()=>{if(confirm('Clear all visited ticks? This will mark all 126 places as pending.')){visited.clear();save()}};
-</script></body></html>
+
+const music=document.getElementById('bgMusic');
+const musicToggle=document.getElementById('musicToggle');
+music.volume=0.20;
+function updateMusicButton(){
+  const playing=!music.paused;
+  musicToggle.textContent=playing?'♫ Music On':'♫ Music Off';
+  musicToggle.setAttribute('aria-pressed',String(playing));
+}
+async function startMusic(){
+  try{await music.play();updateMusicButton()}
+  catch(error){musicToggle.textContent='♫ Tap for Music';musicToggle.setAttribute('aria-pressed','false')}
+}
+musicToggle.addEventListener('click',async()=>{
+  if(music.paused){await startMusic()}else{music.pause();updateMusicButton()}
+});
+music.addEventListener('play',updateMusicButton);
+music.addEventListener('pause',updateMusicButton);
+
+document.getElementById('enter').onclick=()=>{
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  render();window.scrollTo(0,0);
+  startMusic();
+};
+document.getElementById('home').onclick=()=>{
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('welcome').classList.remove('hidden');
+  window.scrollTo(0,0);
+};
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('metro').addEventListener('change',render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  status=b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+  render();
+});
+document.getElementById('reset').onclick=()=>{
+  if(confirm('Clear all visited ticks? This will mark all 126 places as pending.')){
+    visited.clear();save();
+  }
+};
+</script>
+</body>
+</html>
