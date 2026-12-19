@@ -155,20 +155,73 @@ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const music=document.getElementById('bgMusic');
 const musicToggle=document.getElementById('musicToggle');
 music.volume=0.20;
+
+// Use a decoded Web Audio buffer for sample-accurate looping.
+// This avoids the small pause some mobile browsers add when looping an MP3 element.
+let audioContext=null, musicBuffer=null, musicSource=null, musicGain=null;
+let musicLoading=null, webAudioPlaying=false;
+
 function updateMusicButton(){
-  const playing=!music.paused;
+  const playing=webAudioPlaying || !music.paused;
   musicToggle.textContent=playing?'♫ Music On':'♫ Music Off';
   musicToggle.setAttribute('aria-pressed',String(playing));
 }
+async function prepareMusic(){
+  if(musicBuffer) return musicBuffer;
+  if(!musicLoading){
+    musicLoading=(async()=>{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass) throw new Error('Web Audio is unavailable');
+      if(!audioContext) audioContext=new AudioContextClass();
+      const response=await fetch('temple-flute.mp3');
+      if(!response.ok) throw new Error('Music file could not be loaded');
+      const data=await response.arrayBuffer();
+      musicBuffer=await audioContext.decodeAudioData(data);
+      return musicBuffer;
+    })();
+  }
+  return musicLoading;
+}
 async function startMusic(){
-  try{await music.play();updateMusicButton()}
-  catch(error){musicToggle.textContent='♫ Tap for Music';musicToggle.setAttribute('aria-pressed','false')}
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass) throw new Error('Web Audio is unavailable');
+    if(!audioContext) audioContext=new AudioContextClass();
+    await audioContext.resume();
+    const buffer=await prepareMusic();
+    if(musicSource){try{musicSource.stop()}catch(e){}}
+    musicSource=audioContext.createBufferSource();
+    musicSource.buffer=buffer;
+    musicSource.loop=true;
+    musicGain=audioContext.createGain();
+    musicGain.gain.value=0.20;
+    musicSource.connect(musicGain);
+    musicGain.connect(audioContext.destination);
+    musicSource.start(0);
+    webAudioPlaying=true;
+    music.pause();
+    updateMusicButton();
+  }catch(error){
+    // Fallback for browsers that do not support the Web Audio path.
+    webAudioPlaying=false;
+    try{await music.play();updateMusicButton()}
+    catch(fallbackError){
+      musicToggle.textContent='♫ Tap for Music';
+      musicToggle.setAttribute('aria-pressed','false');
+    }
+  }
+}
+function stopMusic(){
+  if(musicSource){try{musicSource.stop()}catch(e){} musicSource=null;}
+  webAudioPlaying=false;
+  music.pause();
+  updateMusicButton();
 }
 musicToggle.addEventListener('click',async()=>{
-  if(music.paused){await startMusic()}else{music.pause();updateMusicButton()}
+  if(webAudioPlaying || !music.paused){stopMusic()}else{await startMusic()}
 });
 music.addEventListener('play',updateMusicButton);
-music.addEventListener('pause',updateMusicButton);
+music.addEventListener('pause',()=>{if(!webAudioPlaying) updateMusicButton()});
 
 document.getElementById('enter').onclick=()=>{
   document.getElementById('welcome').classList.add('hidden');
