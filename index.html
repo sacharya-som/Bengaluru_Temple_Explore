@@ -18,7 +18,7 @@
 </head>
 <body>
 <audio id="bgMusic" loop preload="none"><source src="temple-flute.mp3" type="audio/mpeg"></audio>
-<section id="welcome" class="hero">
+<section id="welcome" class="hero hidden">
   <div class="temple-art" role="img" aria-label="Illustrated South Indian temple gopuram at dusk"><svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#30244f"/><stop offset="1" stop-color="#9b6b70"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f5dfa2"/><stop offset="1" stop-color="#a77d43"/></linearGradient></defs><rect width="1200" height="360" fill="url(#sky)"/><circle cx="940" cy="72" r="35" fill="#f2dca4" opacity=".8"/><g fill="#f4dfaa" opacity=".75"><circle cx="160" cy="58" r="2"/><circle cx="260" cy="95" r="2"/><circle cx="740" cy="42" r="2"/><circle cx="1080" cy="142" r="2"/></g><path d="M0 282Q180 235 360 280T720 276T1200 270V360H0Z" fill="#211b37"/><g stroke="#6c4b39" stroke-width="5" fill="url(#gold)"><path d="M440 302V165h320v137Z"/><path d="M480 165l40-34h160l40 34Z"/><path d="M510 131l24-32h112l24 32Z"/><path d="M540 99l60-64 60 64Z"/><path d="M565 68l35-50 35 50Z"/><path d="M580 39l20-30 20 30Z"/><path d="M425 302V190h-28v112M803 302V190h-28v112"/><path d="M560 302v-82q40-58 80 0v82" fill="#322343"/><path d="M465 192h270M480 220h240M490 250h220M510 278h180" fill="none" stroke="#8e673e" stroke-width="3"/></g><g fill="#d8bb78" opacity=".9"><path d="M0 315h1200v45H0z"/><path d="M180 305q20-42 40 0m-50 0q20-30 40 0m610 0q20-42 40 0m-50 0q20-30 40 0" fill="none" stroke="#d8bb78" stroke-width="4"/></g></svg></div>
   <div class="eyebrow">A SPIRITUAL JOURNEY THROUGH KARNATAKA</div>
   <h1>SACRED BENGALURU</h1><h2>Temple Explorer</h2>
@@ -27,7 +27,7 @@
   <button class="primary" id="enter">ENTER TEMPLE EXPLORER</button>
   <p class="small">Background music: place <b>temple-flute.mp3</b> beside index.html in your repository.</p>
 </section>
-<main id="explorerScreen" class="wrap hidden">
+<main id="explorerScreen" class="wrap">
  <div class="top"><div class="top-left"><div class="logo-mark" aria-label="Golden temple logo"><svg viewBox="0 0 48 48" fill="none" stroke="#e6c77f" stroke-width="1.8" stroke-linejoin="round"><path d="M8 39h32M11 35h26M14 31h20M17 27h14M20 23h8M24 6l-5 8h10L24 6Z"/><path d="M16 23V17h16v6M19 17l5-5 5 5M20 39V29h8v10M6 35h36M12 31l-4 4m28-4 4 4"/><path d="M24 2v4M6 39v3m36-3v3"/></svg></div><div><div class="eyebrow" style="margin:0">YOUR SPIRITUAL JOURNEY</div><h1>Temple Explorer</h1><div class="muted small">Bengaluru region · selected destinations up to approx. 150 km, plus Lepakshi</div></div></div></div>
  <section class="panel"><div class="stats-row"><div class="stat"><strong id="total">126</strong>Total</div><div class="stat"><strong id="done">0</strong>Visited</div><div class="stat"><strong id="pending">126</strong>Pending</div></div><div style="display:flex;justify-content:space-between;margin-top:14px"><span class="small">Journey progress</span><strong id="pct" style="color:var(--gold)">0%</strong></div><div class="progress"><div id="bar"></div></div>
  <div class="location-row"><input id="startLocation" type="text" autocomplete="street-address" placeholder="Enter your starting location"><button class="primary" id="applyLocation" type="button">Apply Location</button></div><p class="small" id="locationStatus">Set your starting point once; all temple directions will use the applied location.</p>
@@ -259,6 +259,8 @@ document.getElementById('search').addEventListener('input',render);document.getE
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{status=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear all visited ticks? This will mark all places as pending.')){visited.clear();save()}});
 document.getElementById('backExplorer').addEventListener('click',backToExplorer);document.getElementById('backExplorerBottom').addEventListener('click',backToExplorer);
+// Open directly on the Temple Explorer list; the separate welcome/landing screen is bypassed.
+render();
 
 </script>
 </body>
