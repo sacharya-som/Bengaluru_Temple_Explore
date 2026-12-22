@@ -41,7 +41,7 @@
 </main>
 <main id="detailsScreen" class="wrap hidden"><div class="top"><div class="top-left"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#e6c77f" stroke-width="1.8"><path d="M8 39h32M11 35h26M14 31h20M17 27h14M20 23h8M24 6l-5 8h10L24 6ZM16 23V17h16v6M20 39V29h8v10"/></svg></div><div><div class="eyebrow" style="margin:0">SACRED BENGALURU</div><div class="muted small">Temple details</div></div></div></div>
  <section class="panel"><div class="details-hero"><div id="templePhoto" class="photo-frame">Searching for a temple-specific photograph…</div><div><div class="eyebrow" style="margin:0">INDIVIDUAL TEMPLE DETAILS</div><h1 class="detail-title" id="detailName">Temple name</h1><div class="muted" id="detailArea"></div><p class="notice" style="margin-top:14px">Information is shown only where it can be responsibly established. Unverified history, timings and visitor details are explicitly marked as pending verification; local legends will not be presented as documented history.</p><div class="detail-actions"><a id="detailDirections" class="map" href="#" target="_blank" rel="noopener">Directions ↗</a><button class="secondary" id="backExplorer" type="button">← Back to Explorer</button></div></div></div></section>
- <section class="detail-grid"><article class="detail-card"><h3>History & origin</h3><p class="pending" id="detailHistory">Pending verification</p><p class="small">Documented history and origin have not yet been verified for this entry.</p></article><article class="detail-card"><h3>Main deity & specialities</h3><p class="pending" id="detailDeity">Pending verification</p><p class="small">Deity, rituals and specialities require a reliable temple or authoritative source.</p></article><article class="detail-card"><h3>Religious & historical significance</h3><p class="pending" id="detailSignificance">Pending verification</p><p class="small">Local legends, if added later, will be labelled separately from documented facts.</p></article><article class="detail-card"><h3>Architecture & notable features</h3><p class="pending" id="detailArchitecture">Pending verification</p><p class="small">Architectural period, materials and features are awaiting source verification.</p></article><article class="detail-card"><h3>Timings & darshan</h3><p class="pending">Opening/closing timings and darshan information: pending verification.</p><p class="small">Please confirm directly with the temple before travel.</p></article><article class="detail-card"><h3>Address & visitor guidelines</h3><p id="detailAddress"></p><p class="pending">Visitor rules, dress code, photography and facilities: pending verification.</p></article></section>
+ <section class="detail-grid"><article class="detail-card"><h3>History & origin</h3><p id="detailHistory" class="pending">Pending verification for this place.</p></article><article class="detail-card"><h3>Main deity & specialities</h3><p id="detailDeity" class="pending">Pending verification for this place.</p></article><article class="detail-card"><h3>Religious & historical significance</h3><p id="detailSignificance" class="pending">Pending verification for this place.</p></article><article class="detail-card"><h3>Architecture & notable features</h3><p id="detailArchitecture" class="pending">Pending verification for this place.</p></article><article class="detail-card"><h3>Timings & darshan</h3><p id="detailTimings" class="pending">Timings and darshan information pending verification.</p><p class="small">Temple schedules can change; confirm directly before travelling.</p></article><article class="detail-card"><h3>Address & visitor guidelines</h3><p id="detailAddress"></p><p id="detailVisitor" class="pending">Visitor guidelines pending verification.</p></article></section><section class="panel"><h3 style="color:var(--gold);font-family:Georgia,serif">Sources & verification</h3><p id="detailSources" class="small">No temple-specific source has yet been added for this place.</p><p class="small">Documented facts and local legends are kept separate. A pending label means the detail has not yet been supported by a reliable source.</p></section>
  <div class="detail-actions" style="margin:16px 0 30px"><button class="primary" id="backExplorerBottom" type="button">← Back to Explorer</button></div>
 </main>
 <script>
@@ -83,6 +83,63 @@ let visited=new Set();
 try{const saved=localStorage.getItem(KEY);if(saved!==null)visited=new Set(JSON.parse(saved))}catch(e){}
 let status='all', appliedLocation='';
 try{appliedLocation=localStorage.getItem(START_KEY)||''}catch(e){}
+const templeResearch = {
+ 'Dodda Basavana Gudi (Bull Temple)': {
+  history:'Karnataka Tourism dates the temple to 1537 AD, during the reign of Kempe Gowda I.',
+  deity:'Dedicated to Nandi, the sacred bull and vehicle of Lord Shiva. The principal feature is a monumental monolithic Nandi.',
+  significance:'The Bengaluru Urban District administration identifies it as a notable 16th-century Nandi shrine. The annual Kadalekayi Parishe (groundnut fair) is associated with the temple. A separate local-origin story about the bull and groundnut fields is a legend, not established history.',
+  architecture:'Dravidian-style temple with a large granite monolithic Nandi. Karnataka Tourism describes the statue as approximately 20–21 feet long.',
+  timings:'Karnataka Tourism currently lists 6:00 AM–8:00 PM daily. Confirm locally on festival days.',
+  visitor:'Bull Temple Road, N.R. Colony, Basavanagudi, Bengaluru, Karnataka 560004. Remove footwear before entering the worship area; follow on-site instructions.',
+  sources:[['Karnataka Tourism – Bull Temple','https://karnatakatourism.org/en/attractions/bull-temple/'],['Bengaluru Urban District – Religious Places','https://bengaluruurban.nic.in/en/tourism/religious-places/']]
+ },
+ 'Dodda Ganapathi Temple': {
+  history:'The Bengaluru Urban District administration records this as the Ganesha shrine below the Bull Temple. Karnataka HRCE notes that the present image is a human-installed, carved form and that the temple underwent renovation during Kempe Gowda’s rule; it notes no inscriptional record for that account.',
+  deity:'Dedicated to Lord Ganesha. The district administration describes a colossal monolithic idol measuring about 18 feet high and 16 feet wide.',
+  significance:'A major Basavanagudi shrine, commonly visited with the nearby Bull Temple. The district source documents the scale of the Ganesha image.',
+  architecture:'The large Ganesha image is carved from a boulder/rock; the shrine is situated below a small hill near a park.',
+  timings:'Karnataka HRCE lists 6:30 AM–12:30 PM and 5:30 PM–8:30 PM. Verify before travel.',
+  visitor:'Basavanagudi, Bengaluru, near Dodda Basavana Gudi. Follow temple staff directions for footwear, queues and photography.',
+  sources:[['Bengaluru Urban District – Religious Places','https://bengaluruurban.nic.in/en/tourism/religious-places/'],['Karnataka HRCE – Doddaganapathi Temple','https://itms.kar.nic.in/hrcehome/index_temple.php?tid=1']]
+ },
+ 'Gavi Gangadhareshwara Temple': {
+  history:'The Bengaluru Urban District administration associates the cave temple with Kempe Gowda’s reign. Karnataka Tourism describes it as an ancient cave shrine expanded by Kempe Gowda I.',
+  deity:'Dedicated to Lord Shiva, worshipped as Gangadhareshwara.',
+  significance:'The district administration highlights the annual Makara Sankranti phenomenon in which sunlight passes between the horns of a stone bull and illuminates the deity inside the cave.',
+  architecture:'Rock-cut/cave setting with granite monoliths including sun and moon discs, a stone umbrella and cave passages.',
+  timings:'Published schedules vary by source and occasion; current daily timings are pending confirmation. Check with the temple before visiting.',
+  visitor:'Gavipuram, Basavanagudi, Bengaluru. Cave access and festival-day arrangements may differ; follow local staff instructions.',
+  sources:[['Bengaluru Urban District – Religious Places','https://bengaluruurban.nic.in/en/tourism/religious-places/'],['Karnataka Tourism – Karnataka Travel Guide','https://kstdc.co/wp-content/uploads/2024/09/Karnataka-Travel-Guide.pdf']]
+ },
+ 'ISKCON Sri Radha Krishna Temple': {
+  history:'The Bengaluru Urban District administration records the temple as inaugurated in 1997 by former President of India Sri Shankar Dayal Sharma.',
+  deity:'The temple is dedicated to Sri Radha Krishna.',
+  significance:'The district administration describes it as one of the largest ISKCON temples in India and notes its blend of contemporary and spiritual design.',
+  architecture:'A contemporary temple complex combining devotional spaces with modern architectural elements; detailed architectural attribution is pending a specialist source.',
+  timings:'Current darshan timings vary by day and festival; verify the official temple schedule before travelling.',
+  visitor:'Hare Krishna Hill, Rajajinagar, Bengaluru. Follow the temple’s current visitor, queue, dress and photography instructions.',
+  sources:[['Bengaluru Urban District – Religious Places','https://bengaluruurban.nic.in/en/tourism/religious-places/'],['ISKCON Bengaluru – Official website','https://www.iskconbangalore.org/']]
+ },
+ 'Sri Someshwara Temple': {
+  history:'Karnataka Tourism describes the Ulsoor Someshwara Temple as built by Chola kings, with the compound later constructed by Kempe Gowda.',
+  deity:'Dedicated to Lord Shiva as Someshwara.',
+  significance:'The temple is a significant historic Shiva shrine in Ulsoor. Karnataka Tourism notes ancient inscriptions on the walls.',
+  architecture:'A fusion of Chola, Hoysala and Vijayanagara styles, with a prominent rajagopuram, dhwaja sthambha and carved pillars in the main shrine.',
+  timings:'A current authoritative daily schedule was not established in the sources used for this release; please confirm with the temple.',
+  visitor:'Halasuru (Ulsoor), Bengaluru. Confirm access, photography and festival arrangements with temple staff.',
+  sources:[['Karnataka Tourism – Karnataka Travel Guide','https://cdn.kstdc.co/uploads/2020/04/Karnataka-Travel-Guide.pdf']]
+ },
+ 'Ragigudda Sri Prasanna Anjaneya Temple': {
+  history:'Incredible India records that the temple was constructed in 1969 and officially registered in 1972. Its account of the origin of the name Ragigudda is presented as local folklore, not documented history.',
+  deity:'Dedicated to Lord Hanuman (Anjaneya). The complex also includes a Shivalinga and shrines for Rama, Sita and Lakshmana.',
+  significance:'Incredible India describes the temple’s five-acre complex and its religious and community-service role. Local folklore about the ragi mound is distinct from the documented construction dates.',
+  architecture:'The hillock complex includes a Pushkarni, amphitheatre, auditorium, waterfall and subsidiary shrines.',
+  timings:'The official temple website lists Monday–Friday 8:00–11:30 AM and 5:00–8:00 PM; Saturday–Sunday 8:00 AM–12:30 PM and 5:00–8:30 PM. Confirm on festival days.',
+  visitor:'9th Block, Jayanagar, Bengaluru – 560069. Contact details and visitor updates are available on the temple website.',
+  sources:[['Incredible India – Ragigudda Anjaneya Temple','https://www.incredibleindia.gov.in/en/karnataka/bengaluru/ragigudda-anjaneya-temple'],['Ragigudda Temple – Official contact and timings','https://ragigudda.org/temple/contact']]
+ }
+};
+
 const all=routes.flatMap(r=>r[1]);
 const totalEl=document.getElementById('total');totalEl.textContent=all.length;
 const music=document.getElementById('bgMusic');music.volume=0.13;
@@ -104,7 +161,7 @@ function render(){
 function showScreen(id){['welcome','homeScreen','explorerScreen','detailsScreen'].forEach(x=>{const el=document.getElementById(x);el.classList.toggle('hidden',x!==id);if(x==='homeScreen')el.style.display=id===x?'flex':'none'});window.scrollTo(0,0)}
 function photoSearchUrl(name,area){return 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent(name+' '+area+' temple')+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1200'}
 async function loadTemplePhoto(name,area){const box=document.getElementById('templePhoto');box.textContent='Searching Wikimedia Commons for a matching temple photograph…';try{const res=await fetch(photoSearchUrl(name,area));if(!res.ok)throw new Error('Image search unavailable');const data=await res.json(),pages=Object.values(data.query?.pages||{});const terms=name.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>3&&!['temple','shrine','swamy','swami'].includes(t));let best=null,score=0;for(const pg of pages){const title=(pg.title||'').toLowerCase();const sc=terms.reduce((n,t)=>n+(title.includes(t)?1:0),0);if(sc>score&&pg.imageinfo?.[0]?.thumburl){score=sc;best=pg}}if(best&&score>=Math.min(2,terms.length)){const img=document.createElement('img');img.alt='Wikimedia Commons photograph: '+best.title;img.src=best.imageinfo[0].thumburl;img.loading='lazy';box.replaceChildren(img);const credit=document.createElement('div');credit.className='small';credit.style.padding='6px';credit.textContent='Image source: Wikimedia Commons · '+best.title;box.appendChild(credit)}else{box.textContent='No clearly matching, temple-specific photograph was found. Photograph pending verification.'}}catch(e){box.textContent='Temple-specific photograph could not be retrieved. Please check the internet connection; photo pending verification.'}}
-function showDetails(index){const x=all[index];if(!x)return;document.getElementById('detailName').textContent=x[0];document.getElementById('detailArea').textContent=x[1]+' · '+routes.find(r=>r[1].includes(x))?.[0];document.getElementById('detailAddress').textContent=x[0]+', '+x[1]+', India';const link=document.getElementById('detailDirections');link.onclick=null;if(appliedLocation){link.href=directionsUrl(x[0],x[1]);link.classList.remove('hidden')}else{link.href='#';link.onclick=e=>{e.preventDefault();alert('Please apply a starting location in Temple Explorer first.')}}loadTemplePhoto(x[0],x[1]);showScreen('detailsScreen')}
+function showDetails(index){const x=all[index];if(!x)return;document.getElementById('detailName').textContent=x[0];document.getElementById('detailArea').textContent=x[1]+' · '+routes.find(r=>r[1].includes(x))?.[0];document.getElementById('detailAddress').textContent=x[0]+', '+x[1]+', India';const d=templeResearch[x[0]]||{};const fields=[['detailHistory','history'],['detailDeity','deity'],['detailSignificance','significance'],['detailArchitecture','architecture'],['detailTimings','timings'],['detailVisitor','visitor']];fields.forEach(([id,key])=>{const el=document.getElementById(id);el.textContent=d[key]||'Pending verification: no reliable temple-specific source has been added for this detail yet.';el.classList.toggle('pending',!d[key])});const src=document.getElementById('detailSources');src.replaceChildren();if(d.sources?.length){d.sources.forEach(([label,url],i)=>{if(i)src.appendChild(document.createTextNode(' · '));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label;a.style.color='#e8d39f';src.appendChild(a)})}else src.textContent='No temple-specific source has yet been added for this place.';const link=document.getElementById('detailDirections');link.onclick=null;if(appliedLocation){link.href=directionsUrl(x[0],x[1]);link.classList.remove('hidden')}else{link.href='#';link.onclick=e=>{e.preventDefault();alert('Please apply a starting location in Temple Explorer first.')}}loadTemplePhoto(x[0],x[1]);showScreen('detailsScreen')}
 function backToExplorer(){showScreen('explorerScreen');render()}
 document.getElementById('enter').addEventListener('click',()=>{startMusicOnce();showScreen('homeScreen')});
 document.getElementById('openExplorer').addEventListener('click',()=>{showScreen('explorerScreen');render()});
