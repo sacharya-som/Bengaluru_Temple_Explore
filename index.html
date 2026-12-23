@@ -51,20 +51,75 @@
 #detailsScreen .detail-card h3{font-size:1.15rem}
 @media(max-width:520px){.explorer-head{padding-top:4px}.explorer-banner{height:190px}.home-artwork .explorer-banner{height:clamp(220px,38vh,330px)}.hero{min-height:92svh;padding:22px 10px}.hero h1{font-size:clamp(2rem,9vw,2.8rem)}.hero h2{font-size:1.45rem}.stats-row{gap:7px}.stats-row .stat{min-width:0;padding:9px 5px}.location-row{grid-template-columns:1fr auto!important}.location-row button{width:auto!important;padding:11px 13px}.filters button{padding:8px 10px}}
 
+
+/* Home redesign: heritage travel journal */
+.sacred-home{max-width:1120px;padding-top:16px}
+.home-hero{display:grid;grid-template-columns:1fr;gap:0;background:linear-gradient(145deg,#211d3b,#15142d);border:1px solid #786444;border-radius:22px;overflow:hidden;box-shadow:0 18px 48px #0006}
+.home-hero .home-artwork{width:100%;margin:0}.home-hero .explorer-banner{height:clamp(220px,38vw,390px);border:0;border-radius:0;box-shadow:none}.home-hero-copy{padding:24px 22px 28px;text-align:left}.home-hero-copy .eyebrow{margin-top:0}.home-hero-copy h1{font:clamp(2rem,6vw,3.2rem) Georgia,serif;letter-spacing:.035em;color:#f5e9ca;margin:10px 0 5px}.home-hero-copy h2{font:clamp(1.25rem,3vw,1.8rem) Georgia,serif;color:#d8bb78;font-weight:500;margin:0 0 8px}.home-hero-copy .sub{max-width:680px;margin:0 0 18px}.home-hero-copy .primary{min-width:240px}
+.home-section{margin:30px 0}.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.home-section-heading .eyebrow{margin:0 0 5px}.home-section-heading h2,.home-about h2,.home-planner h2{font:clamp(1.45rem,4vw,2rem) Georgia,serif;color:#f2dfb5;margin:0}.text-link{background:none;border:0;color:#e4c77f;font-weight:700;padding:8px 0}.home-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.home-metric{background:linear-gradient(145deg,#282544,#1a1935);border:1px solid #51476a;border-radius:15px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.metric-icon{color:#d8bb78;font-size:1.3rem}.home-metric strong{font:2rem Georgia,serif;color:#f0d99e}.home-metric span:last-child{font-size:.75rem;color:#c5bfd8}.home-progress-copy{display:flex;justify-content:space-between;color:#c5bfd8;font-size:.8rem;margin:14px 2px 7px}.home-progress-copy strong{color:#e8d39f}.home-progress{height:9px;background:#403b58;border-radius:20px;overflow:hidden}.home-progress>div{height:100%;width:0;background:linear-gradient(90deg,#a8864c,#f0d99e);transition:width .2s}
+.region-grid,.discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.region-card{min-height:148px;border:1px solid #625477;border-radius:16px;padding:15px;text-align:left;color:#f5e9ca;display:flex;flex-direction:column;justify-content:end;align-items:flex-start;gap:5px;position:relative;overflow:hidden;background:linear-gradient(145deg,#39304f,#17162f)}.region-card:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #d8bb7844;border-radius:50%;right:-28px;top:-36px;box-shadow:0 0 0 14px #d8bb7810,0 0 0 28px #d8bb7808}.region-card span{font-size:.7rem;letter-spacing:.16em;color:#e0c27d}.region-card strong{font:1.18rem Georgia,serif;position:relative}.region-card small{color:#d0c7d9;font-size:.74rem;position:relative}.region-mysuru{background:linear-gradient(145deg,#51402f,#1d1931)}.region-nandi{background:linear-gradient(145deg,#29433f,#17162f)}.region-kolar{background:linear-gradient(145deg,#51402f,#211b38)}
+.discovery-card{background:linear-gradient(145deg,#282544,#1a1935);border:1px solid #51476a;border-radius:15px;padding:15px;text-align:left;color:#f5e9ca;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}.discovery-symbol{font-size:1.5rem;color:#d8bb78;margin-bottom:9px}.discovery-card strong{font:1.08rem Georgia,serif}.discovery-card small{font-size:.75rem;color:#c5bfd8;margin-top:5px}.discovery-arrow{color:#e8d39f;font-size:.78rem;font-weight:700;margin-top:auto;padding-top:12px}.home-note{color:#bdb5cf;font-size:.76rem;line-height:1.5;margin:10px 2px 0}
+.featured-label{font-size:.65rem;letter-spacing:.12em;color:#e4c77f;border:1px solid #786444;border-radius:30px;padding:5px 9px}.featured-card{display:grid;grid-template-columns:1fr;background:#1b1a39;border:1px solid #51476a;border-radius:17px;overflow:hidden}.featured-art{min-height:165px;background:radial-gradient(circle at 50% 42%,#8b6b43 0,#453553 38%,#17152f 78%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#f1d9a6}.featured-art span{font:1.1rem Georgia,serif}.featured-art div{font-size:4rem;line-height:1.15;text-shadow:0 4px 18px #0008}.featured-art small{font-size:.65rem;letter-spacing:.16em}.featured-copy{padding:18px}.featured-copy h3{font:1.35rem Georgia,serif;color:#f0d99e;margin:0 0 8px}.featured-copy p,.home-planner p,.home-about p{color:#c5bfd8;line-height:1.6;font-size:.87rem}.featured-copy .secondary{margin-top:5px}.home-planner{padding:20px;background:linear-gradient(120deg,#302847,#1a1935);border:1px solid #6b5a3e;border-radius:18px;display:flex;flex-direction:column;gap:12px}.home-planner p{margin:8px 0 0}.home-planner .primary{align-self:flex-start}.home-about{padding:24px 18px;text-align:center;border-top:1px solid #51476a;border-bottom:1px solid #51476a;background:linear-gradient(90deg,transparent,#211e3b88,transparent)}.home-about .eyebrow{margin:0 0 8px}.home-about h2{max-width:700px;margin:0 auto}.home-about p{max-width:680px;margin:10px auto 0}.home-footer{text-align:center;color:#e4c77f;letter-spacing:.12em;font:1rem Georgia,serif;padding:22px 10px 12px}.home-footer span{color:#89754e}.home-footer small{display:block;letter-spacing:normal;color:#bdb5cf;font: .75rem system-ui;margin-top:7px}
+@media(min-width:760px){.home-hero{grid-template-columns:1.08fr .92fr;align-items:stretch}.home-hero .home-artwork{height:100%;min-height:390px}.home-hero .explorer-banner{height:100%;min-height:390px}.home-hero-copy{align-self:center;padding:36px}.region-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.discovery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.featured-card{grid-template-columns:.8fr 1.2fr}.featured-art{min-height:225px}.home-planner{flex-direction:row;align-items:center;justify-content:space-between}.home-planner .primary{align-self:center}}
+@media(max-width:430px){.home-hero-copy{padding:20px 16px 23px}.home-metrics{gap:7px}.home-metric{padding:12px 5px}.home-metric strong{font-size:1.65rem}.home-metric span:last-child{font-size:.68rem}.region-card{min-height:135px;padding:12px}.discovery-card{min-height:145px;padding:12px}}
+
 </style>
 </head>
 <body>
 <audio id="bgMusic" loop preload="none" playsinline><source src="temple-flute.mp3" type="audio/mpeg"></audio>
-<main id="homeScreen" class="wrap">
- <section class="hero" aria-label="Sacred Bengaluru home">
+<main id="homeScreen" class="wrap sacred-home">
+ <section class="home-hero" aria-label="Sacred Bengaluru welcome">
   <div id="homeArtwork" class="home-artwork"></div>
-  <div class="eyebrow">A SPIRITUAL JOURNEY THROUGH KARNATAKA</div>
-  <h1>SACRED BENGALURU</h1>
-  <h2>Temple Explorer</h2>
-  <p class="sub">Discover. Visit. Experience. Keep your spiritual journey alive.</p>
-  <div class="stats" aria-label="Explorer contents"><div class="stat"><strong id="homePlaceCount">131</strong><span>Places</span></div><div class="stat"><strong>14</strong><span>Routes</span></div></div>
-  <button class="primary" id="enterExplorer" type="button">ENTER TEMPLE EXPLORER　›</button>
+  <div class="home-hero-copy">
+   <div class="eyebrow">A JOURNEY THROUGH FAITH & HERITAGE</div>
+   <h1>SACRED BENGALURU</h1>
+   <h2>Discover. Explore. Experience the Divine.</h2>
+   <p class="sub">Explore ancient temples, sacred destinations, timeless architecture and the spiritual heritage of Karnataka.</p>
+   <button class="primary" id="enterExplorer" type="button">BEGIN YOUR JOURNEY　›</button>
+  </div>
  </section>
+ <section class="home-section home-dashboard" aria-label="Your pilgrimage dashboard">
+  <div class="home-section-heading"><div><div class="eyebrow">YOUR PERSONAL PILGRIMAGE</div><h2>Your Sacred Journey</h2></div><button class="text-link" id="homeJournal" type="button">My journal ↗</button></div>
+  <div class="home-metrics">
+   <div class="home-metric"><span class="metric-icon">ॐ</span><strong id="homePlaceCount">131</strong><span>Total destinations</span></div>
+   <div class="home-metric"><span class="metric-icon">✓</span><strong id="homeVisitedCount">0</strong><span>Visited destinations</span></div>
+   <div class="home-metric"><span class="metric-icon">⌖</span><strong>14</strong><span>Curated routes</span></div>
+  </div>
+  <div class="home-progress-copy"><span>Your exploration progress</span><strong id="homeProgressText">0%</strong></div>
+  <div class="home-progress"><div id="homeProgressBar"></div></div>
+ </section>
+ <section class="home-section" aria-label="Explore by region">
+  <div class="home-section-heading"><div><div class="eyebrow">FIND YOUR NEXT DESTINATION</div><h2>Explore by Region</h2></div><button class="text-link" id="homeAllPlaces" type="button">View all places ↗</button></div>
+  <div class="region-grid">
+   <button class="region-card region-bengaluru" data-region="Bengaluru" type="button"><span>01</span><strong>Bengaluru</strong><small>City temples & heritage</small></button>
+   <button class="region-card region-mysuru" data-region="Mysuru" type="button"><span>02</span><strong>Mysuru & Mandya</strong><small>Royal and river-side shrines</small></button>
+   <button class="region-card region-nandi" data-region="Nandi" type="button"><span>03</span><strong>Nandi & Tumakuru</strong><small>Hill temples & sacred springs</small></button>
+   <button class="region-card region-kolar" data-region="Kolar" type="button"><span>04</span><strong>Kolar & Mulbagal</strong><small>Ancient temple heritage</small></button>
+  </div>
+ </section>
+ <section class="home-section" aria-label="Discover temple categories">
+  <div class="home-section-heading"><div><div class="eyebrow">CHOOSE YOUR EXPERIENCE</div><h2>Discover Sacred Places</h2></div></div>
+  <div class="discovery-grid">
+   <button class="discovery-card" data-category="Must Visit" type="button"><span class="discovery-symbol">✦</span><strong>Must Visit</strong><small>Important and iconic temples</small><span class="discovery-arrow">Explore →</span></button>
+   <button class="discovery-card" data-category="Historic Temples" type="button"><span class="discovery-symbol">◈</span><strong>Historic Temples</strong><small>Centuries of art and heritage</small><span class="discovery-arrow">Explore →</span></button>
+   <button class="discovery-card" data-category="Hidden Gems" type="button"><span class="discovery-symbol">❖</span><strong>Hidden Gems</strong><small>Less-known sacred discoveries</small><span class="discovery-arrow">Explore →</span></button>
+   <button class="discovery-card" data-category="Nearby Pilgrimage" type="button"><span class="discovery-symbol">⌖</span><strong>Nearby Pilgrimage</strong><small>Destinations beyond the city</small><span class="discovery-arrow">Explore →</span></button>
+  </div>
+  <p class="home-note">Mathas, ashrams, spiritual centres and other sacred landmarks are listed separately from temples.</p>
+ </section>
+ <section class="home-section featured-section" aria-label="Featured temple">
+  <div class="home-section-heading"><div><div class="eyebrow">A PLACE TO DISCOVER</div><h2>Temple Spotlight</h2></div><span class="featured-label">FEATURED</span></div>
+  <div class="featured-card">
+   <div class="featured-art"><span>॥ श्री ॥</span><div>✺</div><small>SRIRANGAPATNA · MANDYA</small></div>
+   <div class="featured-copy"><h3>Sri Ranganathaswamy Temple</h3><p>Discover the historic shrine of Lord Ranganatha at Srirangapatna, one of the celebrated Pancharanga Kshetras along the Kaveri.</p><button class="secondary" id="homeFeaturedTemple" type="button">Explore temple details →</button></div>
+  </div>
+ </section>
+ <section class="home-section home-planner">
+  <div><div class="eyebrow">MAKE THE JOURNEY YOURS</div><h2>Plan Your Next Pilgrimage</h2><p>Explore temple routes, check locations and open directions using your preferred starting point.</p></div>
+  <button class="primary" id="homePlanTrip" type="button">PLAN A PILGRIMAGE　›</button>
+ </section>
+ <section class="home-about"><div class="eyebrow">ABOUT THE PROJECT</div><h2>Preserving sacred heritage, one journey at a time.</h2><p>An independent digital guide to discovering the temples, sacred places, history and living traditions of Bengaluru and Karnataka.</p></section>
+ <footer class="home-footer">SACRED BENGALURU <span>·</span> TEMPLE EXPLORER <small>Explore with respect. Travel with devotion.</small></footer>
 </main>
 <main id="explorerScreen" class="wrap hidden">
  <header class="explorer-head">
@@ -75,7 +130,7 @@
  <div class="top"><div class="top-left"><div class="logo-mark" aria-label="Golden temple logo"><svg viewBox="0 0 48 48" fill="none" stroke="#e6c77f" stroke-width="1.8" stroke-linejoin="round"><path d="M8 39h32M11 35h26M14 31h20M17 27h14M20 23h8M24 6l-5 8h10L24 6Z"/><path d="M16 23V17h16v6M19 17l5-5 5 5M20 39V29h8v10M6 35h36M12 31l-4 4m28-4 4 4"/><path d="M24 2v4M6 39v3m36-3v3"/></svg></div><div><div class="eyebrow" style="margin:0">YOUR SPIRITUAL JOURNEY</div><h1>Temple Explorer</h1><div class="muted small">Bengaluru region · selected destinations up to approx. 150 km, plus Lepakshi</div></div></div></div>
  <section class="panel"><div class="stats-row"><div class="stat"><strong id="total">131</strong>Total</div><div class="stat"><strong id="done">0</strong>Visited</div><div class="stat"><strong id="pending">131</strong>Pending</div></div><div style="display:flex;justify-content:space-between;margin-top:14px"><span class="small">Journey progress</span><strong id="pct" style="color:var(--gold)">0%</strong></div><div class="progress"><div id="bar"></div></div>
  <div class="location-row"><input id="startLocation" type="text" autocomplete="street-address" placeholder="Enter your starting location"><button class="primary" id="applyLocation" type="button">Apply Location</button></div><p class="small" id="locationStatus">Set your starting point once; all temple directions will use the applied location.</p>
- <div class="controls"><input id="search" placeholder="Search temple, area or route…"><select id="metro"><option value="all">All metro categories</option><option value="metro">Metro listed</option><option value="non">Non-metro / no station listed</option></select><select id="categoryFilter" aria-label="Filter by temple category"><option value="all">All categories</option><option>Must Visit</option><option>Popular Temples</option><option>Hidden Gems</option><option>Historic Temples</option><option>Nearby Pilgrimage Destinations</option><option>Related Sacred Sites</option></select></div>
+ <div class="controls"><input id="search" placeholder="Search temple, area or route…"><select id="metro"><option value="all">All metro categories</option><option value="metro">Metro listed</option><option value="non">Non-metro / no station listed</option></select><select id="categoryFilter" aria-label="Filter by temple category"><option value="all">All places</option><option>Must Visit</option><option>Historic Temples</option><option>Hidden Gems</option><option>Nearby Pilgrimage</option><option>Related Sacred Sites</option></select></div>
  <div class="filters" style="margin-top:10px"><button class="active" data-filter="all">All</button><button data-filter="pending">Pending</button><button data-filter="visited">Visited</button><button id="reset" style="margin-left:auto">Reset checklist</button></div></section>
  <div class="panel"><div style="color:var(--gold);font-weight:800;margin-bottom:10px">TEMPLE & SACRED SITE CHECKLIST</div><div class="table-wrap"><table><thead><tr><th>Done</th><th>Temple / Place · Location</th><th>Categories</th><th>Nearest metro</th><th>Metro status</th><th>Explore</th></tr></thead><tbody id="rows"></tbody></table></div><p class="small">Metro details are indicative. “—” means no station is listed within approximately 4–5 km. Verify the route and temple timings before travelling. Your visited checklist is saved in this browser on this device. Seven allied sacred landmarks / spiritual centres are retained separately from temple and shrine records.</p></div>
 </main>
@@ -373,19 +428,17 @@ const relatedSites=new Set(['Sri Ramakrishna Ashrama','Adiyogi Shiva Statue – 
 const mustVisit=new Set([
 'Dodda Basavana Gudi (Bull Temple)','Dodda Ganapathi Temple','Gavi Gangadhareshwara Temple','ISKCON Sri Radha Krishna Temple','Sri Someshwara Temple','Banashankari Amma Temple','Ragigudda Sri Prasanna Anjaneya Temple','Bhoga Nandeeshwara Temple','Ghati Subramanya Temple','Kolaramma Temple','Kotilingeshwara Temple','Kurudumale Ganesha Temple','Avani Ramalingeshwara Temple','Yoga Narasimha Temple','Bhoga Narasimha Temple','Kengal Anjaneya Swamy Temple','Aprameya Swamy Temple','Chamundeshwari Temple','Sri Srikanteshwara (Nanjundeswara) Temple','Ranganathaswamy Temple','Nimishamba Temple','Cheluvanarayana Swamy Temple','Vaidyeshwara Temple','Pathaleshwara Temple','Maruleshwara Temple','Arkeshwara Temple','Mallikarjuna Temple','Keerthinarayana Temple','Chennakeshava Temple','Gommateshwara Bahubali','Veerabhadra Temple'
 ]);
-const popular=new Set([...mustVisit,'Kote Sri Prasanna Venkataramana Temple','Kadu Malleshwara Temple','Dakshinamukha Nandi Tirtha Kalyani Kshetra','Vasantha Vallabharaya Swamy Temple','Sri Rajarajeshwari Temple','Jagannath Temple (Agara)','Chokkanathaswamy Temple','Suryanarayana Temple','Bhimeshwara Temple','Bangaru Tirupati Temple','Siddhalingeshwara Temple','Mahalakshmi Temple','Ramadevara Betta Rama Temple','Revanasiddeshwara Betta Temple','Trinesvaraswamy Temple','Prasanna Krishnaswamy Temple','Karighatta Srinivasa Temple','Yoga Narasimha Temple','Chennakeshava Temple','Madhyaranga Ranganathaswamy Temple']);
 const historic=new Set([
 'Kote Sri Prasanna Venkataramana Temple','Sri Dharmaraya Swamy Temple','Sri Someshwara Temple','Kadu Malleshwara Temple','Dakshinamukha Nandi Tirtha Kalyani Kshetra','Chokkanathaswamy Temple','Nageshwara Temple','Choleshwara Temple','Bhoga Nandeeshwara Temple','Arunachaleshwara Temple','Yoga Nandeeshwara Temple','Kote Venugopalaswamy Temple','Amaranarayana Temple','Kolaramma Temple','Someshwara Temple','Anthargange Kashi Vishweshwara Temple','Avani Ramalingeshwara Temple','Lakshmaneshwara Temple','Bharateshwara Temple','Shatrughneshwara Temple','Virupakshi Temple','Gangadhareshwara Temple','Siddhalingeshwara Temple','Chennakeshava Temple','Aprameya Swamy Temple','Ranganathaswamy Temple','Someshwara Swamy Temple','Avimukteshwara Temple','Kalkunte Ranganathaswamy Temple','Muktinatheshwara Temple','Mahima Ranganathaswamy Temple','Chamundeshwari Temple','Trinesvaraswamy Temple','Prasanna Krishnaswamy Temple','Sri Srikanteshwara (Nanjundeswara) Temple','Cheluvanarayana Swamy Temple','Yoga Narasimha Temple','Venugopala Swamy Temple','Vaidyeshwara Temple','Pathaleshwara Temple','Maruleshwara Temple','Arkeshwara Temple','Mallikarjuna Temple','Gokarneshwara Temple','Chandikadevi Temple','Keerthinarayana Temple','Chennakeshava Temple','Madhyaranga Ranganathaswamy Temple','Gommateshwara Bahubali','Chandragiri Jain temples','Akkana Basadi','Chandragupta Basadi','Bhandara Basadi','Veerabhadra Temple','Papanaseswara Temple','Raghunatha Temple'
 ]);
 const hiddenGems=new Set(['Sri Dharmaraya Swamy Temple','Kote Sri Prasanna Venkataramana Temple','Kadu Malleshwara Temple','Dakshinamukha Nandi Tirtha Kalyani Kshetra','Vasantha Vallabharaya Swamy Temple','Chokkanathaswamy Temple','Nageshwara Temple','Choleshwara Temple','Venugopalaswamy Temple','Narasimha Temple','Vishwanatheshwara Temple','Veerannaswamy Temple','Pandurangaswamy Temple','Mahabaleshwara Temple','Kashi Vishveshwara Temple','Chennakeshava Temple','Kodandarama Temple','Arunachaleshwara Temple','Makalidurga hilltop Shiva shrine','Thimmaraya Swamy Temple','Bhimeshwara Temple','Yogi Narayana Ashram / Temple','Shri Kailasagiri Guhantara Devalaya','Virupakshi Temple','Olakal Teertha shrine','Patalaganga shrine','Chennakeshava Temple','Siddhalingeshwara Temple','Kabbalamma Temple','Someshwara Swamy Temple','Kaalabhairaveshwara Temple','Sapta Maateyara Temple','Someshwara Temple','Uddana Veerabhadra Swamy Temple','Veerabhadra Swamy Temple','Ramalingeshwara Temple','Dharmeshwara Temple','Thimmarayaswamy Temple','Adinarayana Temple','Amrita Mallikarjuna Temple','Bhavanishankara Temple','Dharmeshwara Temple','Gopalakrishna Temple','Parashurama Temple']);
 function categoriesFor(x,routeName){
  const name=x[0],out=[];
- if(relatedSites.has(name)){out.push('Related Sacred Sites');return out;}
+ if(relatedSites.has(name))return ['Related Sacred Sites'];
  if(mustVisit.has(name))out.push('Must Visit');
- if(popular.has(name))out.push('Popular Temples');
- if(hiddenGems.has(name)||(!mustVisit.has(name)&&!popular.has(name)&&/^0[1-4]/.test(routeName)))out.push('Hidden Gems');
+ if(hiddenGems.has(name)||(!mustVisit.has(name)&&/^0[1-4]/.test(routeName)))out.push('Hidden Gems');
  if(historic.has(name)||/^0[5-9]|^1[0-3]/.test(routeName))out.push('Historic Temples');
- if(!/^0[1-4]/.test(routeName))out.push('Nearby Pilgrimage Destinations');
+ if(!/^0[1-4]/.test(routeName))out.push('Nearby Pilgrimage');
  if(!out.length)out.push('Hidden Gems');
  return out;
 }
@@ -396,7 +449,7 @@ function render(){
  document.querySelectorAll('.check').forEach(el=>el.addEventListener('change',e=>{const k=decodeURIComponent(e.target.dataset.key);e.target.checked?visited.add(k):visited.delete(k);save()}));
  document.querySelectorAll('[data-detail]').forEach(el=>el.addEventListener('click',()=>showDetails(Number(el.dataset.detail))));
  document.querySelectorAll('[data-directions]').forEach(el=>el.addEventListener('click',()=>{const x=all[Number(el.dataset.directions)];openDirections(x[0],x[1])}));
- const done=all.filter(x=>visited.has(placeKey(x))).length,pct=Math.round(done/all.length*100);document.getElementById('done').textContent=done;document.getElementById('pending').textContent=Math.max(0,all.length-done);document.getElementById('pct').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';
+ const done=all.filter(x=>visited.has(placeKey(x))).length,pct=Math.round(done/all.length*100);document.getElementById('homePlaceCount').textContent=all.length;document.getElementById('homeVisitedCount').textContent=done;document.getElementById('homeProgressText').textContent=pct+'%';document.getElementById('homeProgressBar').style.width=pct+'%';document.getElementById('done').textContent=done;document.getElementById('pending').textContent=Math.max(0,all.length-done);document.getElementById('pct').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';
 }
 function showScreen(id){['homeScreen','explorerScreen','detailsScreen'].forEach(x=>{const el=document.getElementById(x);el.classList.toggle('hidden',x!==id)});window.scrollTo(0,0)}
 function photoSearchUrl(query){return 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+query)+'&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200'}
@@ -448,6 +501,18 @@ document.getElementById('applyLocation').addEventListener('click',()=>{const val
 document.getElementById('startLocation').value=appliedLocation;if(appliedLocation)document.getElementById('locationStatus').textContent='Applied starting location: '+appliedLocation+' · all directions use this location.';
 document.getElementById('search').addEventListener('input',render);document.getElementById('metro').addEventListener('change',render);document.getElementById('categoryFilter').addEventListener('change',render);
 document.getElementById('homeFromExplorer').addEventListener('click',()=>showScreen('homeScreen'));document.getElementById('homeFromDetails').addEventListener('click',()=>showScreen('homeScreen'));
+function openHomeExplorer(category='all',query=''){
+ document.getElementById('categoryFilter').value=category;
+ document.getElementById('search').value=query;
+ status='all';document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+ showScreen('explorerScreen');render();
+}
+document.getElementById('homeJournal').addEventListener('click',()=>{document.getElementById('categoryFilter').value='all';document.getElementById('search').value='';status='visited';document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='visited'));showScreen('explorerScreen');render()});
+document.getElementById('homeAllPlaces').addEventListener('click',()=>openHomeExplorer());
+document.getElementById('homePlanTrip').addEventListener('click',()=>openHomeExplorer('Nearby Pilgrimage'));
+document.getElementById('homeFeaturedTemple').addEventListener('click',()=>{const i=all.findIndex(x=>x[0]==='Ranganathaswamy Temple'&&x[1]==='Srirangapatna');if(i>=0)showDetails(i);else openHomeExplorer('all','Srirangapatna')});
+document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>openHomeExplorer(b.dataset.category)));
+document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>openHomeExplorer('all',b.dataset.region)));
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{status=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.getElementById('reset').addEventListener('click',()=>{if(confirm('Clear all visited ticks? This will mark all places as pending.')){visited.clear();save()}});
 document.getElementById('backExplorer').addEventListener('click',backToExplorer);document.getElementById('backExplorerBottom').addEventListener('click',backToExplorer);
